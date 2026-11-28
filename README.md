@@ -73,4 +73,4 @@ See [main README](../README.md) for full documentation.
 
 ## Public chatbot API
 
-`POST /api/chat` accepts `{ "message": "...", "language": "en" | "ta" | "hi" }` and returns `{ "success": true, "answer": "..." }`. It is public, rate-limited, stateless, and does not read member or admin data. Set the frontend `VITE_CHAT_API_URL` to this endpoint to use the backend proxy.
+`POST /api/chat` accepts `{ "message": "...", "language": "en" | "ta" | "hi" }` and returns `{ "success": true, "answer": "..." }`. It is public, rate-limited, stateless, and does not read member or admin data. The assistant answers general questions as well as TASPEF-related questions, while avoiding unverified private records. The backend calls Google Gemini using `GEMINI_API_KEY`; configure this secret in the backend environment, never in the frontend.
