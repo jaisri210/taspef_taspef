@@ -69,3 +69,8 @@ CLIENT_URL=http://localhost:5173
 
 See [main README](../README.md) for full documentation.
 
+
+
+## Public chatbot API
+
+`POST /api/chat` accepts `{ "message": "...", "language": "en" | "ta" | "hi" }` and returns `{ "success": true, "answer": "..." }`. It is public, rate-limited, stateless, and does not read member or admin data. Set the frontend `VITE_CHAT_API_URL` to this endpoint to use the backend proxy.

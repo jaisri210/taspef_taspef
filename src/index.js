@@ -26,6 +26,7 @@ import galleryRoutes from "./routes/gallery.js";
 import registerMembersRoutes from "./routes/registerMembers.js";
 import usersRoutes from "./routes/users.js";
 import dashboardRoutes from "./routes/dashboard.js";
+import chatRoutes from "./routes/chat.js";
 
 dotenv.config();
 
@@ -120,6 +121,7 @@ app.use("/api/gallery", galleryRoutes);
 app.use("/api/register-members", registerMembersRoutes);
 app.use("/api/users", usersRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now() }));

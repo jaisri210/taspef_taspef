@@ -26,3 +26,31 @@ export const loginRateLimit = (
   }
   next();
 };
+
+
+// Public chatbot endpoint limiter; it never depends on admin authentication.
+const chatBuckets = new Map();
+
+export const chatRateLimit = ({ windowMs = 60 * 1000, max = 20 } = {}) =>
+  (req, res, next) => {
+    const key = req.ip;
+    const now = Date.now();
+    const bucket = chatBuckets.get(key);
+
+    if (!bucket || now > bucket.resetAt) {
+      chatBuckets.set(key, { count: 1, resetAt: now + windowMs });
+      return next();
+    }
+
+    bucket.count += 1;
+    if (bucket.count > max) {
+      const retryAfterSec = Math.ceil((bucket.resetAt - now) / 1000);
+      res.setHeader("Retry-After", retryAfterSec);
+      return res.status(429).json({
+        success: false,
+        error: { code: "RATE_LIMITED", message: "Too many chat requests. Please try again shortly." },
+      });
+    }
+
+    return next();
+  };
